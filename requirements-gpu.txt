@@ -1,0 +1,2 @@
+# Optional Linux CUDA environment for native.py and vllm serve.
+vllm==0.35.0

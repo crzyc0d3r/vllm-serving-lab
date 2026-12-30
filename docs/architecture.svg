@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="940" viewBox="0 0 960 940" role="img" aria-labelledby="title desc">
+  <title id="title">How shared pages save work and how to measure reuse on a local vLLM server</title>
+  <desc id="desc">In the shared CPU trace, Alex decodes one token while Priya uses the same first three physical pages and writes the fourth to page five. A separate pressure case rebuilds evicted pages. The GPU client compares counters from before and after a local benchmark.</desc>
+  <defs>
+    <style>
+      text {font-family:"Segoe UI",Arial,sans-serif;fill:#eef5ff;text-anchor:middle;font-size:20px}
+      .head {font-size:28px;font-weight:700}
+      .lead {font-size:24px;font-weight:650}
+      .note {fill:#bbcee6;font-size:19px}
+      .pill {fill:#dae8fa}
+      .ink {fill:#101b2a;font-size:22px;font-weight:700}
+      .mint {fill:#57e0cb}
+      .blue {fill:#8eb5ff}
+      .amber {fill:#ffad79}
+      .m,.b,.a {stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .m {stroke:#57e0cb}
+      .b {stroke:#8eb5ff}
+      .a {stroke:#ffad79;stroke-dasharray:7 8}
+      .left {text-anchor:start}
+    </style>
+    <marker id="green" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#57e0cb"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#8eb5ff"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ffad79"/></marker>
+    <g id="shared"><rect width="92" height="48" rx="9" fill="#123e3f" stroke="#57e0cb" stroke-width="2"/></g>
+    <g id="private"><rect width="92" height="48" rx="9" fill="#1c3253" stroke="#8eb5ff" stroke-width="2"/></g>
+  </defs>
+  <rect x="1" y="1" width="958" height="938" rx="25" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <text class="head left" x="42" y="53">CPU trace</text>
+  <text class="note left" x="42" y="83">Shared prompts · step 2</text>
+  <rect class="pill" x="314" y="28" width="332" height="54" rx="27"/>
+  <text class="ink" x="480" y="63">Two 256-token prompts</text>
+  <path class="m" d="M462 84v12q0 14-14 14H238q-14 0-14 14v9" marker-end="url(#green)"/>
+  <path class="b" d="M498 84v12q0 14 14 14H722q14 0 14 14v9" marker-end="url(#blue)"/>
+  <text class="lead mint" x="224" y="165">Alex · decode</text>
+  <text class="note" x="224" y="193">Append one token on page 4</text>
+  <text class="lead blue" x="736" y="165">Priya · prefill</text>
+  <text class="note" x="736" y="193">Look up full 64-token blocks</text>
+  <path class="m" d="M224 208v23h49" marker-end="url(#green)"/>
+  <path class="b" d="M736 208v23h-49" marker-end="url(#blue)"/>
+  <text class="lead" x="480" y="239">Physical pages in reading order</text>
+  <text class="lead left" x="58" y="307">Alex</text>
+  <text class="lead left" x="58" y="383">Priya</text>
+  <g transform="translate(194 274)">
+    <use href="#shared"/><use href="#shared" x="110"/><use href="#shared" x="220"/>
+    <use href="#private" x="330"/><use href="#private" x="440"/>
+    <text x="46" y="31">0</text><text x="156" y="31">1</text><text x="266" y="31">2</text>
+    <text x="376" y="31">3</text><text x="486" y="31">4</text>
+    <g transform="translate(0 76)">
+      <use href="#shared"/><use href="#shared" x="110"/><use href="#shared" x="220"/>
+      <use href="#private" x="330"/>
+      <text x="46" y="31">0</text><text x="156" y="31">1</text><text x="266" y="31">2</text><text x="376" y="31">5</text>
+    </g>
+    <path class="m" d="M46 50v24m110-24v24m110-24v24"/>
+  </g>
+  <text class="note left" x="754" y="306">1 KV write</text>
+  <text class="note left" x="645" y="382">64 KV writes</text>
+  <path class="m" d="M194 414v7h312v-7"/>
+  <text x="350" y="450" class="mint">192 shared tokens</text>
+  <path class="b" d="M570 409v43q0 15-15 15h-60q-15 0-15 15v10" marker-end="url(#blue)"/>
+  <rect x="247" y="502" width="466" height="53" rx="27" class="pill"/>
+  <text class="ink" x="480" y="536">Attention samples one token for each</text>
+  <path d="M44 583H916" stroke="#304157" stroke-width="2"/>
+  <text class="lead amber left" x="44" y="624">Under pressure</text>
+  <text class="note left" x="44" y="656">Separate five-page run</text>
+  <text x="368" y="624">Pause Sam</text>
+  <text class="note" x="368" y="656">Release pages</text>
+  <path class="a" d="M452 618h58" marker-end="url(#orange)"/>
+  <text x="612" y="624">Rebuild KV</text>
+  <text class="note" x="612" y="656">Replay context</text>
+  <path class="a" d="M698 618h47" marker-end="url(#orange)"/>
+  <text x="835" y="624">Resume</text>
+  <text class="note" x="835" y="656">Keep output</text>
+  <path d="M44 687H916" stroke="#304157" stroke-width="2"/>
+  <text class="head left" x="42" y="733">Local GPU benchmark</text>
+  <text class="note left" x="425" y="731">Measure a separate workload on vLLM</text>
+  <text x="154" y="791" class="mint lead">Read counters</text>
+  <text x="154" y="819" class="note">/metrics before</text>
+  <path class="m" d="M272 790h85" marker-end="url(#green)"/>
+  <text x="480" y="791" class="lead">Run 8 prompts</text>
+  <text x="480" y="819" class="note">vllm bench serve</text>
+  <path class="b" d="M602 790h86" marker-end="url(#blue)"/>
+  <text x="812" y="791" class="blue lead">Read counters</text>
+  <text x="812" y="819" class="note">/metrics after</text>
+  <path class="b" d="M812 833v37q0 12-12 12h-62" marker-end="url(#blue)"/>
+  <rect x="236" y="855" width="490" height="54" rx="27" class="pill"/>
+  <text class="ink" x="481" y="890">JSON · latency, reuse and throughput</text>
+</svg>

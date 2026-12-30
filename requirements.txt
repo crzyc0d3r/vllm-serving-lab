@@ -1,0 +1,2 @@
+# CPU lab, benchmark client and tests use Python 3.11+ with no dependencies.
+# See requirements-gpu.txt for the optional Linux vLLM environment.
